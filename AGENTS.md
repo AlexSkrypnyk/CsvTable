@@ -162,13 +162,36 @@ survive: multiline values, empty headers and special characters.
 
 GitHub Actions workflows test across:
 
-- PHP versions: 8.3, 8.4, 8.5
+- PHP versions: 8.3, 8.4, 8.5, 8.6
 - Dependency sets: normal and lowest
 - Lint, coverage threshold and Codecov upload run on the 8.4 normal leg only
+
+Every workflow starts from `permissions: {}` and grants each job only the
+permissions it needs. Give a new job its own `permissions` block.
 
 Key workflows:
 
 - `.github/workflows/test-php.yml` - PHP testing
+- `.github/workflows/audit.yml` - Security audit
+- `.github/workflows/draft-release-notes.yml` - Release Drafter draft
+- `.github/workflows/release-php.yml` - Signed `CsvTable.php` release asset
+
+
+## Releasing
+
+`RELEASING.md` describes how to release the project. The maintainer pushes a
+bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main`. Composer reads the code
+from the tag, and `.github/workflows/release-php.yml` attaches `CsvTable.php`
+with its `.sha256` checksum, GPG signature and, on a public repository, an
+`.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a
+version, follow `RELEASING.md`, and update it in the same change as any release
+workflow.
+
+
+## Security audit
+
+`.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep. The
+results appear under **Security > Code scanning** in the GitHub repository.
 
 
 ## Updating from the template
@@ -195,3 +218,26 @@ invoke it:
 
 The skill directory is fetched on demand and is git-ignored - it is not
 committed to the project.
+
+Skip `.github/workflows/update-dependencies.yml` when updating. Renovate runs
+from the Renovate GitHub app, so the project has no on-demand Renovate
+workflow.
+
+Skip the dependency cooldown when updating: `config.policy.cooldown` and the
+`composer` requirement in `composer.json`, and the `minimumReleaseAge` settings
+in `renovate.json`. The project takes new dependency releases without a delay.
+
+
+## Configure the GitHub repository
+
+When you are asked to configure the project's GitHub repository (settings,
+labels or branch protection), run the following command in the project root:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
+```
+
+It needs GitHub CLI (`gh`) and a token in `SCAFFOLD_GITHUB_TOKEN`; it never
+uses the logged-in `gh` account. It leaves the project files untouched. Add
+`--dry-run` to print the changes without making them, and run with `--help`
+for the section options.
