@@ -174,15 +174,18 @@ Key workflows:
 - `.github/workflows/test-php.yml` - PHP testing
 - `.github/workflows/audit.yml` - Security audit
 - `.github/workflows/draft-release-notes.yml` - Release Drafter draft
+- `.github/workflows/release-php.yml` - Signed `CsvTable.php` release asset
 
 
 ## Releasing
 
-`RELEASING.md` describes how to release the project. A release starts by
-publishing Release Drafter's draft on the **Releases** page, and Composer reads
-the code from the tag. No release workflow runs and no asset is attached. When
-asked to release a version, follow `RELEASING.md`, and update it in the same
-change as any release workflow.
+`RELEASING.md` describes how to release the project. The maintainer pushes a
+bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main`. Composer reads the code
+from the tag, and `.github/workflows/release-php.yml` attaches `CsvTable.php`
+with its `.sha256` checksum, GPG signature and `.intoto.jsonl` provenance
+attestation to the draft release, then publishes it. When asked to release a
+version, follow `RELEASING.md`, and update it in the same change as any release
+workflow.
 
 
 ## Security audit

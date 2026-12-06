@@ -32,11 +32,36 @@ PHP 8.3 or newer. The class uses only the PHP standard library, so `CsvTable.php
 
 ## 📦 Installation
 
+The class is `AlexSkrypnyk\CsvTable\CsvTable`. Install it with Composer, or download `CsvTable.php` from a release.
+
+### Composer
+
 ```bash
 composer require alexskrypnyk/csvtable
 ```
 
-The class is `AlexSkrypnyk\CsvTable\CsvTable`.
+### Direct download
+
+1. Download `CsvTable.php` from the [releases page](https://github.com/AlexSkrypnyk/CsvTable/releases). To check that the file came from this project, follow [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset).
+2. Place `CsvTable.php` in your project, and load it with `require_once`:
+
+   ```php
+   require_once __DIR__ . '/path/to/CsvTable.php';
+
+   use AlexSkrypnyk\CsvTable\CsvTable;
+   ```
+
+   In a project with its own Composer autoloader, register the namespace against the file's directory in `composer.json` instead:
+
+   ```json
+   {
+       "autoload": {
+           "psr-4": {
+               "AlexSkrypnyk\\CsvTable\\": "path/to/directory/"
+           }
+       }
+   }
+   ```
 
 ## 🚀 Usage
 
