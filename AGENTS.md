@@ -227,7 +227,7 @@ When you are asked to configure the project's GitHub repository (settings,
 labels or branch protection), run the following command in the project root:
 
 ```bash
-curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
 ```
 
 It needs GitHub CLI (`gh`) and a token in `SCAFFOLD_GITHUB_TOKEN`; it never

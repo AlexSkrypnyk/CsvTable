@@ -4,10 +4,12 @@ Thank you for considering a contribution to this project. Follow this guide to i
 
 ## PHP
 
-Install the dependencies, then run the linters and the tests:
+Install the dependencies, then check `composer.json` and run the linters and the tests:
 
 ```bash
 composer install
+composer validate
+composer normalize --dry-run
 composer lint
 composer test
 ```
@@ -42,7 +44,7 @@ To pull the latest infrastructure from the Scaffold template into this project, 
 To apply the Scaffold repository settings, labels, security settings and rulesets to this project's GitHub repository, run the following command in the project's root directory:
 
 ```bash
-curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github --no-github-labels-prune
 ```
 
 The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. The [GitHub repository setup](https://getscaffold.dev/github) page lists the permissions the token needs.

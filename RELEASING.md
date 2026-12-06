@@ -8,7 +8,7 @@ A release publishes a version tag and nothing else. Composer and Packagist read 
 
 A version tag is 3 numbers with an optional suffix, such as `1.2.3` or `1.2.3-rc.1`, with no `v`. Tag a commit on `main` only.
 
-The `Draft release notes` workflow keeps a draft release, with notes for every pull request merged into `main`.
+The `Draft release notes` workflow keeps a draft release, with notes for every pull request merged into `main`. By default, Release Drafter proposes the next minor version, such as `1.3.0` after `1.2.0`. To number releases by date instead, such as `26.12.0`, set the `RELEASE_VERSION_SCHEME` repository variable to `calver`.
 
 ## Release a version
 
