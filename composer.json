@@ -19,13 +19,14 @@
         "php": ">=8.3"
     },
     "require-dev": {
+        "composer": ">=2.11.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
-        "drevops/phpcs-standard": "^0.7",
+        "drevops/phpcs-standard": "^1.1.0",
         "drupal/coder": "^9.0.1",
         "ergebnis/composer-normalize": "^2.59.0",
-        "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^12",
-        "rector/rector": "^2.9.3"
+        "phpstan/phpstan": "^2.3.7",
+        "phpunit/phpunit": "^12.5.45",
+        "rector/rector": "^2.9.2"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
@@ -52,6 +53,9 @@
             },
             "abandoned": {
                 "audit": "report"
+            },
+            "cooldown": {
+                "period": "7 days"
             }
         },
         "sort-packages": true

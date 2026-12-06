@@ -162,13 +162,33 @@ survive: multiline values, empty headers and special characters.
 
 GitHub Actions workflows test across:
 
-- PHP versions: 8.3, 8.4, 8.5
+- PHP versions: 8.3, 8.4, 8.5, 8.6
 - Dependency sets: normal and lowest
 - Lint, coverage threshold and Codecov upload run on the 8.4 normal leg only
+
+Every workflow starts from `permissions: {}` and grants each job only the
+permissions it needs. Give a new job its own `permissions` block.
 
 Key workflows:
 
 - `.github/workflows/test-php.yml` - PHP testing
+- `.github/workflows/audit.yml` - Security audit
+- `.github/workflows/draft-release-notes.yml` - Release Drafter draft
+
+
+## Releasing
+
+`RELEASING.md` describes how to release the project. A release starts by
+publishing Release Drafter's draft on the **Releases** page, and Composer reads
+the code from the tag. No release workflow runs and no asset is attached. When
+asked to release a version, follow `RELEASING.md`, and update it in the same
+change as any release workflow.
+
+
+## Security audit
+
+`.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep. The
+results appear under **Security > Code scanning** in the GitHub repository.
 
 
 ## Updating from the template
@@ -195,3 +215,22 @@ invoke it:
 
 The skill directory is fetched on demand and is git-ignored - it is not
 committed to the project.
+
+Skip `.github/workflows/update-dependencies.yml` when updating. Renovate runs
+from the Renovate GitHub app, so the project has no on-demand Renovate
+workflow.
+
+
+## Configure the GitHub repository
+
+When you are asked to configure the project's GitHub repository (settings,
+labels or branch protection), run the following command in the project root:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+```
+
+It needs GitHub CLI (`gh`) and a token in `SCAFFOLD_GITHUB_TOKEN`; it never
+uses the logged-in `gh` account. It leaves the project files untouched. Add
+`--dry-run` to print the changes without making them, and run with `--help`
+for the section options.
