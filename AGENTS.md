@@ -223,6 +223,10 @@ Skip `.github/workflows/update-dependencies.yml` when updating. Renovate runs
 from the Renovate GitHub app, so the project has no on-demand Renovate
 workflow.
 
+Skip the dependency cooldown when updating: `config.policy.cooldown` and the
+`composer` requirement in `composer.json`, and the `minimumReleaseAge` settings
+in `renovate.json`. The project takes new dependency releases without a delay.
+
 
 ## Configure the GitHub repository
 
