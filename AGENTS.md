@@ -182,8 +182,8 @@ Key workflows:
 `RELEASING.md` describes how to release the project. The maintainer pushes a
 bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main`. Composer reads the code
 from the tag, and `.github/workflows/release-php.yml` attaches `CsvTable.php`
-with its `.sha256` checksum, GPG signature and `.intoto.jsonl` provenance
-attestation to the draft release, then publishes it. When asked to release a
+with its `.sha256` checksum, GPG signature and, on a public repository, an
+`.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a
 version, follow `RELEASING.md`, and update it in the same change as any release
 workflow.
 

@@ -42,7 +42,7 @@ composer require alexskrypnyk/csvtable
 
 ### Direct download
 
-1. Download `CsvTable.php` from the [releases page](https://github.com/AlexSkrypnyk/CsvTable/releases). To check that the file came from this project, follow [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset).
+1. Download `CsvTable.php` from the [releases page](https://github.com/AlexSkrypnyk/CsvTable/releases). Releases after `1.3.0` carry the file. To check that the file came from this project, follow [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset).
 2. Place `CsvTable.php` in your project, and load it with `require_once`:
 
    ```php
@@ -61,6 +61,12 @@ composer require alexskrypnyk/csvtable
            }
        }
    }
+   ```
+
+   Then regenerate the autoloader:
+
+   ```bash
+   composer dump-autoload
    ```
 
 ## 🚀 Usage

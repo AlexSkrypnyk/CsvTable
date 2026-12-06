@@ -50,7 +50,7 @@ keys.openpgp.org publishes an address on a key only after the address owner conf
 
 ## Verify a PHP release asset
 
-Each release carries `CsvTable.php`, a SHA-256 checksum file, its signature and a build provenance attestation. The attestation shows that this repository's release workflow built the asset. To verify a downloaded `CsvTable.php`:
+Each release carries `CsvTable.php`, a SHA-256 checksum file, its signature and, while the repository is public, a build provenance attestation. The attestation shows that this repository's release workflow built the asset. To verify a downloaded `CsvTable.php`:
 
 1. From the release page, download `CsvTable.php` and `CsvTable-php-TAG.sha256`.
 2. Check the checksum:
@@ -73,7 +73,7 @@ Each release carries `CsvTable.php`, a SHA-256 checksum file, its signature and 
 4. Check the attestation with [GitHub CLI](https://cli.github.com/):
 
    ```bash
-   gh attestation verify CsvTable.php --repo AlexSkrypnyk/CsvTable
+   gh attestation verify CsvTable.php --repo AlexSkrypnyk/CsvTable --signer-workflow AlexSkrypnyk/CsvTable/.github/workflows/release-php.yml
    ```
 
-Replace `TAG` with the release's tag.
+Replace `TAG` with the release's tag. A release of a private repository carries no attestation, so skip step 4 for it.

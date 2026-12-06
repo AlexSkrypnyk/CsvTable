@@ -6,7 +6,7 @@ To change how this project releases, follow [Change the release process](#change
 
 ## What a release publishes
 
-A version tag is 3 numbers with an optional suffix, such as `1.2.3` or `1.2.3-rc.1`, with no `v`. A version tag starts the `Release PHP` workflow. The workflow checks the tag before it builds anything. It stops when the tag doesn't match the version format or the tagged commit isn't on `main`.
+A version tag is 3 numbers with an optional suffix, such as `1.2.3` or `1.2.3-rc.1`, with no `v`. Use only a suffix that Composer reads as a stability: `alpha`, `beta` or `RC`, optionally followed by a number. `Release PHP` accepts other suffixes too, but Composer skips those tags. A version tag starts the `Release PHP` workflow. The workflow checks the tag before it builds anything. It stops when the tag doesn't match the version format or the tagged commit isn't on `main`.
 
 Each release reaches users 2 ways:
 
@@ -95,7 +95,7 @@ A release of this project starts on your machine, with a version tag. Follow 2 r
 
 Release Drafter writes the notes from the titles and labels of the merged pull requests, and it rewrites the draft's notes when the tag is pushed. To change a line in the notes, edit that pull request's title or labels before you push the tag.
 
-Before the first release, set up [release signing](#release-signing). To release a version:
+Before the first release, set up [release signing](#release-signing) and turn on **Enable release immutability** under **Settings > General > Releases**. The [Scaffold GitHub setup](https://getscaffold.dev/github) turns the same setting on. To release a version:
 
 1. On an up-to-date `main`, tag the commit and push the tag:
 
