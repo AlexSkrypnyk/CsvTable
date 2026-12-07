@@ -11,6 +11,7 @@
 [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/AlexSkrypnyk/CsvTable.svg)](https://github.com/AlexSkrypnyk/CsvTable/pulls)
 [![Test PHP](https://github.com/AlexSkrypnyk/CsvTable/actions/workflows/test-php.yml/badge.svg)](https://github.com/AlexSkrypnyk/CsvTable/actions/workflows/test-php.yml)
 [![codecov](https://codecov.io/gh/AlexSkrypnyk/CsvTable/graph/badge.svg?token=7WEB1IXBYT)](https://codecov.io/gh/AlexSkrypnyk/CsvTable)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/CsvTable/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/CsvTable)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/AlexSkrypnyk/CsvTable)
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/CsvTable)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
@@ -390,6 +391,17 @@ print $table->format();
 // Reset and format without transformations.
 print $table->resetColumns()->format();
 ```
+
+## 🔒 Security
+
+CsvTable treats CSV content as data: `parse()` reads it with `fgetcsv()` and stores each value as a string. Keep these 2 inputs under your own control, because CsvTable acts on them as given:
+
+- The formatter passed to `format()`. CsvTable calls the callable, or resolves a string to a PHP function, a class with a static `format()` method or a built-in formatter and calls that.
+- The path passed to `fromFile()`. CsvTable reads any file that PHP can read.
+
+The `table` formatter writes values as they are. The `markdown_table` formatter only replaces newlines in values with `value_row_separator`. Escape `table` output before you put it in HTML. Sanitize the HTML that your Markdown renderer makes from `markdown_table` output, because a value can hold a Markdown link such as `[click](javascript:alert(1))`. A `|` in a value splits a Markdown table cell.
+
+To report a vulnerability or verify a downloaded release, follow [`SECURITY.md`](SECURITY.md).
 
 ## 🤝 Contributing
 

@@ -12,6 +12,7 @@ jobs:
   build:
     name: Build PHP release
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     permissions:
       contents: read
@@ -101,6 +102,7 @@ jobs:
     name: Publish PHP release
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     # The signing key is a secret of this environment, so its protection rules
     # apply before the job can read the key.
@@ -175,11 +177,23 @@ jobs:
         run: |
           # A running Release Drafter sets its draft's tag back to its own guess.
           # List again after each wait, because a new run can start meanwhile.
+          # A run that GitHub never starts stays queued, so the wait is bounded.
+          # A draft re-tagged after the deadline can fail the upload or the
+          # publish.
+          deadline=$((SECONDS + 1200))
           while true; do
             runs="$(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
             [ -n "${runs}" ] || break
+
+            if [ "${SECONDS}" -ge "${deadline}" ]; then
+              echo "::warning::Release Drafter runs ${runs//$'\n'/ } are still unfinished after 20 minutes."
+              break
+            fi
+
             for run in ${runs}; do
-              gh run watch "${run}" > /dev/null || true
+              remaining=$((deadline - SECONDS))
+              [ "${remaining}" -gt 0 ] || break
+              timeout "${remaining}" gh run watch "${run}" > /dev/null || sleep 10
             done
           done
 
