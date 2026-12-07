@@ -178,7 +178,8 @@ jobs:
           # A running Release Drafter sets its draft's tag back to its own guess.
           # List again after each wait, because a new run can start meanwhile.
           # A run that GitHub never starts stays queued, so the wait is bounded.
-          # A draft re-tagged after the deadline fails the upload below.
+          # A draft re-tagged after the deadline can fail the upload or the
+          # publish.
           deadline=$((SECONDS + 1200))
           while true; do
             runs="$(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
@@ -192,7 +193,7 @@ jobs:
             for run in ${runs}; do
               remaining=$((deadline - SECONDS))
               [ "${remaining}" -gt 0 ] || break
-              timeout "${remaining}" gh run watch "${run}" > /dev/null || true
+              timeout "${remaining}" gh run watch "${run}" > /dev/null || sleep 10
             done
           done
 
