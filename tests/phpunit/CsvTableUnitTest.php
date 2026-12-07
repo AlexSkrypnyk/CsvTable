@@ -8,6 +8,8 @@ use AlexSkrypnyk\CsvTable\CsvTable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
 
 /**
  * Unit tests for CsvTable and default formatters.
@@ -184,6 +186,91 @@ final class CsvTableUnitTest extends TestCase {
 
     // fgetcsv() keeps the escape character in the parsed value.
     $this->assertSame([['col21', 'col22~"more']], $table->getRows());
+  }
+
+  #[DataProvider('dataProviderCsvRoundTrip')]
+  public function testCsvRoundTrip(array $header, array $rows, string $separator, string $enclosure, string $escape): void {
+    $options = ['separator' => $separator, 'enclosure' => $enclosure, 'escape' => $escape];
+    $csv = CsvTable::formatCsv($header, $rows, $options);
+
+    $table = new CsvTable($csv, $separator, $enclosure, $escape);
+    $table->parse();
+
+    $this->assertSame($header, $table->getHeader());
+    $this->assertSame($rows, $table->getRows());
+    $this->assertSame($csv, $table->format(NULL, $options));
+  }
+
+  /**
+   * Data provider for testCsvRoundTrip().
+   *
+   * Generates tables from a seeded random generator, so every run checks the
+   * same cases.
+   *
+   * @return \Iterator<string, array{array<string>, array<array<string>>, string, string, string}>
+   *   Data provider
+   */
+  public static function dataProviderCsvRoundTrip(): \Iterator {
+    $dialects = [
+      'comma' => [',', '"', '\\'],
+      'semicolon' => [';', '"', '\\'],
+      'tab and single quote' => ["\t", "'", '\\'],
+      'comma without escape' => [',', '"', ''],
+    ];
+
+    $tokens = ['a', 'Z', '7', ' ', ',', ';', "\t", '"', "'", "\n", "\r\n", "\r", 'é', '日本', '#', '='];
+
+    foreach ($dialects as $name => [$separator, $enclosure, $escape]) {
+      $randomizer = new Randomizer(new Mt19937(crc32($name)));
+
+      // A value ending in the escape character leaves its enclosure open, so
+      // backslashes are generated only when no escape character is set.
+      $alphabet = $escape === '' ? [...$tokens, '\\'] : $tokens;
+
+      for ($case = 0; $case < 25; $case++) {
+        $columns = $randomizer->getInt(1, 5);
+        $header = self::randomRow($randomizer, $alphabet, $columns);
+
+        $rows = [];
+        $row_count = $randomizer->getInt(0, 5);
+
+        for ($i = 0; $i < $row_count; $i++) {
+          $rows[] = self::randomRow($randomizer, $alphabet, $columns);
+        }
+
+        yield sprintf('%s %d', $name, $case) => [$header, $rows, $separator, $enclosure, $escape];
+      }
+    }
+  }
+
+  /**
+   * Build a row of random values.
+   *
+   * @param \Random\Randomizer $randomizer
+   *   Seeded random generator.
+   * @param array<string> $alphabet
+   *   Tokens to build values from.
+   * @param int $columns
+   *   Number of values in the row.
+   *
+   * @return array<string>
+   *   Row values, some of them empty.
+   */
+  protected static function randomRow(Randomizer $randomizer, array $alphabet, int $columns): array {
+    $row = [];
+
+    for ($column = 0; $column < $columns; $column++) {
+      $value = '';
+      $length = $randomizer->getInt(0, 6);
+
+      for ($i = 0; $i < $length; $i++) {
+        $value .= $alphabet[$randomizer->getInt(0, count($alphabet) - 1)];
+      }
+
+      $row[] = $value;
+    }
+
+    return $row;
   }
 
   public function testFormatterMarkdownTableEnclosureInValue(): void {
