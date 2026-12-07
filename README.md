@@ -12,6 +12,7 @@
 [![Test PHP](https://github.com/AlexSkrypnyk/CsvTable/actions/workflows/test-php.yml/badge.svg)](https://github.com/AlexSkrypnyk/CsvTable/actions/workflows/test-php.yml)
 [![codecov](https://codecov.io/gh/AlexSkrypnyk/CsvTable/graph/badge.svg?token=7WEB1IXBYT)](https://codecov.io/gh/AlexSkrypnyk/CsvTable)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/CsvTable/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/CsvTable)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17615/badge)](https://www.bestpractices.dev/projects/17615)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/AlexSkrypnyk/CsvTable)
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/CsvTable)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
@@ -404,6 +405,8 @@ The `table` formatter writes values as they are. The `markdown_table` formatter 
 To report a vulnerability or verify a downloaded release, follow [`SECURITY.md`](SECURITY.md).
 
 ## 🤝 Contributing
+
+Report bugs and request features in [GitHub issues](https://github.com/AlexSkrypnyk/CsvTable/issues).
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup and the linting and testing commands.
 
