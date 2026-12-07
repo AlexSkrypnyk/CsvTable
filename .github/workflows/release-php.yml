@@ -176,11 +176,24 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           # A running Release Drafter sets its draft's tag back to its own guess.
-          # A run that GitHub never starts stays queued and cannot be
-          # cancelled, so each wait is bounded.
-          runs="$(gh run list --workflow draft-release-notes.yml --commit "${GITHUB_SHA}" --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
-          for run in ${runs}; do
-            timeout 600 gh run watch "${run}" > /dev/null || true
+          # List again after each wait, because a new run can start meanwhile.
+          # A run that GitHub never starts stays queued, so the wait is bounded.
+          # A draft re-tagged after the deadline fails the upload below.
+          deadline=$((SECONDS + 1200))
+          while true; do
+            runs="$(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
+            [ -n "${runs}" ] || break
+
+            if [ "${SECONDS}" -ge "${deadline}" ]; then
+              echo "::warning::Release Drafter runs ${runs//$'\n'/ } are still unfinished after 20 minutes."
+              break
+            fi
+
+            for run in ${runs}; do
+              remaining=$((deadline - SECONDS))
+              [ "${remaining}" -gt 0 ] || break
+              timeout "${remaining}" gh run watch "${run}" > /dev/null || true
+            done
           done
 
           # Tags can move while the job waits for approval or for Release

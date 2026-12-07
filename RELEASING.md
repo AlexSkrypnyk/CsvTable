@@ -93,7 +93,7 @@ A release of this project starts on your machine, with a version tag. Follow 2 r
 - Release only by pushing the tag. `Release PHP` stops on a published release, so clicking **Publish release** on the draft leaves the release without its assets.
 - Push 1 version tag at a time. `Release PHP` publishes 1 tag at a time, and each newly waiting run cancels the run that waited before it.
 
-Release Drafter writes the notes from the titles and labels of the merged pull requests, and it rewrites the draft's notes when the tag is pushed. To change a line in the notes, edit that pull request's title or labels before you push the tag.
+Release Drafter writes the notes from the titles and labels of the merged pull requests, and it rewrites the draft's notes when the tag is pushed. `Release PHP` waits up to 20 minutes for the `Draft release notes` runs to finish before it attaches the assets. To change a line in the notes, edit that pull request's title or labels before you push the tag.
 
 Before the first release, set up [release signing](#release-signing) and turn on **Enable release immutability** under **Settings > General > Releases**. The [Scaffold GitHub setup](https://getscaffold.dev/github) turns the same setting on. To release a version:
 
