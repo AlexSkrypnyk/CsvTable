@@ -399,7 +399,7 @@ CsvTable treats CSV content as data: `parse()` reads it with `fgetcsv()` and sto
 - The formatter passed to `format()`. CsvTable calls the callable, or resolves a string to a PHP function, a class with a static `format()` method or a built-in formatter and calls that.
 - The path passed to `fromFile()`. CsvTable reads any file that PHP can read.
 
-The `table` and `markdown_table` formatters write values as they are. Escape the output before you render it as HTML. A `|` in a value splits a Markdown table cell.
+The `table` formatter writes values as they are. The `markdown_table` formatter only replaces newlines in values with `value_row_separator`. Escape the output before you render it as HTML. A `|` in a value splits a Markdown table cell.
 
 To report a vulnerability or verify a downloaded release, follow [`SECURITY.md`](SECURITY.md).
 
