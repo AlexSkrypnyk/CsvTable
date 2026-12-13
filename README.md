@@ -402,7 +402,7 @@ CsvTable treats CSV content as data: `parse()` reads it with `fgetcsv()` and sto
 
 The `table` formatter writes values as they are. The `markdown_table` formatter only replaces newlines in values with `value_row_separator`. Escape `table` output before you put it in HTML. Sanitize the HTML that your Markdown renderer makes from `markdown_table` output, because a value can hold a Markdown link such as `[click](javascript:alert(1))`. A `|` in a value splits a Markdown table cell.
 
-The `csv` formatter writes values as they are too. A spreadsheet app can run a value as a formula when it starts with `=`, `+`, `-`, `@`, a tab or a carriage return. Prefix such values with `'` before you share the output with spreadsheet users. Test the prefix in their spreadsheet app, because some apps remove it when they save the file.
+The `csv` formatter writes values as they are too. A spreadsheet app can run a value as a formula when it starts with `=`, `+`, `-`, `@`, a tab or a carriage return. Prefix such values with `'` before you share the output with spreadsheet users. Test the prefix in their spreadsheet app, because some apps remove it when they save the file. Also pass `['escape' => '']` to the `csv` formatter. With the default `\` escape, the formatter writes `\"` without doubling the quote, so a spreadsheet can split the value into extra cells that start with `=`.
 
 The `markdown_table` formatter pads every cell to the widest value in its column. Output size grows with the row count times that width, so 1 long value in a large file can exhaust the PHP memory limit. Cap the size of untrusted CSV content before you format it as a Markdown table.
 
