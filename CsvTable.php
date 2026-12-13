@@ -293,8 +293,11 @@ class CsvTable {
         $formatter = [$formatter, 'format'];
       }
       else {
-        $method = 'format' . str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', strtolower($formatter))));
-        $formatter = method_exists($this, $method) ? [$this, $method] : NULL;
+        $name = str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', strtolower($formatter))));
+        $method = 'format' . $name;
+        // An empty name resolves to format() itself, which would call the
+        // parsed header row as the formatter.
+        $formatter = $name !== '' && method_exists($this, $method) ? [$this, $method] : NULL;
       }
     }
 
