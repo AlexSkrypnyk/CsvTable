@@ -470,6 +470,7 @@ class CsvTable {
     ];
 
     $stream = fopen('php://temp/maxmemory:' . (5 * 1024 * 1024), 'r+');
+
     if (!$stream) {
       // @codeCoverageIgnoreStart
       throw new \Exception('Unable to open temporary memory stream.');
@@ -548,13 +549,9 @@ class CsvTable {
     $create_row = function (array $row, array $widths) use ($options): string {
       $row = array_pad($row, count($widths), '');
 
-      $output = array_map(
-        str_pad(...),
-        $row,
-        $widths
-      );
+      $cells = array_map(str_pad(...), $row, $widths);
 
-      return $options['column_separator'] . ' ' . implode(' ' . $options['column_separator'] . ' ', $output)
+      return $options['column_separator'] . ' ' . implode(' ' . $options['column_separator'] . ' ', $cells)
         . ' ' . $options['column_separator'] . $options['row_separator'];
     };
 

@@ -26,11 +26,11 @@
 - Single-file class to manipulate CSV table.
 - Formatters for CSV, text table and Markdown table.
 - Support for a custom formatter.
-- Column manipulation: reorder, filter, and exclude columns.
+- Column manipulation: reorder, filter and exclude columns.
 
 ## 📋 Requirements
 
-PHP 8.3 or newer. The class uses only the PHP standard library, so `CsvTable.php` can also be dropped into a project that does not use Composer.
+PHP 8.3 or newer. The class uses only the PHP standard library, so `CsvTable.php` can also be dropped into a project that doesn't use Composer.
 
 ## 📦 Installation
 
@@ -110,7 +110,7 @@ col21,col22,col23
 col31,col32,col33
 ```
 
-`fromFile()` throws an `Exception` when the file is missing or cannot be read.
+`fromFile()` throws an `Exception` when the file is missing or can't be read.
 
 ### Reading the parsed data
 
@@ -180,7 +180,7 @@ col21|col22|col23
 col31|col32|col33
 ```
 
-`withHeader()` restores the default behaviour of treating the first row as a header.
+`withHeader()` restores the default behavior of treating the first row as a header.
 
 ### Using `markdown_table` formatter
 
@@ -199,7 +199,7 @@ will produce Markdown table:
 
 ### Formatter options
 
-Options are passed as the second argument to `format()` and are merged over the defaults below.
+Pass options as the second argument to `format()`. They override the defaults in the following table:
 
 | Formatter        | Option                 | Default | Description                                     |
 |------------------|------------------------|---------|-------------------------------------------------|
@@ -208,8 +208,8 @@ Options are passed as the second argument to `format()` and are merged over the 
 | `csv`            | `escape`               | `\`     | Character used to escape special characters.    |
 | `table`          | `column_separator`     | `\|`    | String written between columns.                 |
 | `table`          | `row_separator`        | `\n`    | String written between rows.                    |
-| `markdown_table` | `column_separator`     | `\|`    | String written between columns.                 |
-| `markdown_table` | `row_separator`        | `\n`    | String written between rows.                    |
+| `markdown_table` | `column_separator`     | `\|`    | String written around and between columns.      |
+| `markdown_table` | `row_separator`        | `\n`    | String written after each row.                  |
 | `markdown_table` | `header_separator`     | `-`     | Character filling the row under the header.     |
 | `markdown_table` | `value_row_separator`  | `<br/>` | Replaces newlines found within a value.         |
 
@@ -275,7 +275,7 @@ print (CsvTable::fromFile($file))
   ->format([CustomFormatter::class, 'customFormat'], $formatter_options);
 ```
 
-`format()` throws an `Exception` when the value passed to it cannot be resolved to a callable.
+`format()` throws an `Exception` when the value passed to it can't be resolved to a callable.
 
 ## 🔀 Column Manipulation
 
@@ -380,7 +380,7 @@ will produce:
 
 ### Reset column transformations
 
-`resetColumns()` clears all three transformations at once. `resetColumnOrder()`, `resetOnlyColumns()` and `resetWithoutColumns()` clear them individually.
+`resetColumns()` clears all 3 transformations together. `resetColumnOrder()`, `resetOnlyColumns()` and `resetWithoutColumns()` clear them individually.
 
 ```php
 $table = CsvTable::fromFile($file);
@@ -413,10 +413,6 @@ To report a vulnerability or verify a downloaded release, follow [`SECURITY.md`]
 Report bugs and request features in [GitHub issues](https://github.com/AlexSkrypnyk/CsvTable/issues).
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup and the linting and testing commands.
-
-## 🔄 Updating
-
-To pull the latest infrastructure from the template into this project, ask Claude Code to "update scaffold" - see [`AGENTS.md`](AGENTS.md) for details.
 
 ---
 _This repository was created using the [Scaffold](https://getscaffold.dev/) project template_
