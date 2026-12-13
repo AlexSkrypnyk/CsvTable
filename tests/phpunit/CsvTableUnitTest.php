@@ -426,6 +426,23 @@ final class CsvTableUnitTest extends TestCase {
     (new CsvTable($csv))->format('Not callable');
   }
 
+  #[DataProvider('dataProviderFormatterEmptyName')]
+  public function testFormatterEmptyName(string $formatter): void {
+    $csv = TestFormatter::class . ",customFormat\ncol21,col22\n";
+
+    $this->expectException(\Exception::class);
+    $this->expectExceptionMessage('Formatter must be callable.');
+    (new CsvTable($csv))->format($formatter);
+  }
+
+  public static function dataProviderFormatterEmptyName(): \Iterator {
+    yield 'empty' => [''];
+    yield 'space' => [' '];
+    yield 'hyphen' => ['-'];
+    yield 'underscores' => ['__'];
+    yield 'mixed separators' => ['- _'];
+  }
+
   public function testFormatterCustomFunction(): void {
     $csv = self::fixtureCsv();
 
