@@ -25,7 +25,7 @@
         "ergebnis/composer-normalize": "^2.59.0",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^12.5.48",
-        "rector/rector": "^2.9.5"
+        "rector/rector": "^2.9.6"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
