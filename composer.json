@@ -23,7 +23,7 @@
         "drevops/phpcs-standard": "^1.1.1",
         "drupal/coder": "^9.0.1",
         "ergebnis/composer-normalize": "^2.59.0",
-        "phpstan/phpstan": "^2.4.0",
+        "phpstan/phpstan": "^2.4.1",
         "phpunit/phpunit": "^12.5.50",
         "rector/rector": "^2.9.7"
     },
