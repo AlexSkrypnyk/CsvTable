@@ -187,6 +187,10 @@ with its `.sha256` checksum, GPG signature and, on a public repository, an
 version, follow `RELEASING.md`, and update it in the same change as any release
 workflow.
 
+Every job that publishes a release uses the `release` environment, which only
+version tags can deploy to and a reviewer must approve. Keep it that way in any
+new or changed release workflow.
+
 
 ## Security audit
 
@@ -208,13 +212,21 @@ invoke it:
    mkdir -p .claude/skills/update-consumer-scaffold
    ```
 
-2. Download the skill:
+2. Find the tag of the latest template release:
 
    ```bash
-   curl -sSL https://raw.githubusercontent.com/AlexSkrypnyk/scaffold/main/.scaffold/skills/update-consumer-scaffold/SKILL.md -o .claude/skills/update-consumer-scaffold/SKILL.md
+   gh release view --repo AlexSkrypnyk/scaffold --json tagName --jq .tagName
    ```
 
-3. Invoke the `update-consumer-scaffold` skill and follow its steps.
+3. Download the skill of that release, with `TAG` replaced by the tag from
+   step 2. A published release can't change, so the skill is the one that
+   release shipped:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AlexSkrypnyk/scaffold/refs/tags/TAG/.scaffold/skills/update-consumer-scaffold/SKILL.md -o .claude/skills/update-consumer-scaffold/SKILL.md
+   ```
+
+4. Invoke the `update-consumer-scaffold` skill and follow its steps.
 
 The skill directory is fetched on demand and is git-ignored - it is not
 committed to the project.
