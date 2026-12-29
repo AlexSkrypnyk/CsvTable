@@ -24,8 +24,8 @@
         "drupal/coder": "^9.0.1",
         "ergebnis/composer-normalize": "^2.59.0",
         "phpstan/phpstan": "^2.4.1",
-        "phpunit/phpunit": "^12.5.51",
-        "rector/rector": "^2.9.7"
+        "phpunit/phpunit": "^12.5.52",
+        "rector/rector": "^2.9.8"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
